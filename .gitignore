@@ -1,0 +1,6 @@
+# Server-only deployment notes and local screenshots
+SETUP.md
+DEPLOY.md
+docker-compose.yml
+cloudflared.yml
+live-check*.png

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mazel Top makes mirror-tiled disco shapes. Tell us what you’d like made.">
+<title>Mazel Top | Custom Disco Shapes</title>
+<style>
+:root{color-scheme:light;--ink:#2d1830;--cream:#fffaf0;--pink:#fbc6df;--yellow:#ffe93a;--wine:#80124e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:1rem/1.5 "DM Sans",system-ui,sans-serif}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--wine);outline-offset:4px}
+.shell{width:min(100% - 2.5rem,68rem);margin-inline:auto}
+header{background:var(--pink);border-bottom:1px solid var(--ink)}
+nav,footer{display:flex;justify-content:space-between;gap:.8rem;flex-wrap:wrap;padding-block:1rem}
+nav strong{font-size:.9rem;letter-spacing:.14em;text-transform:uppercase}
+.hero{background:var(--pink);border-bottom:1px solid var(--ink)}
+.hero .shell{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(1rem,6vw,5rem);align-items:center;padding-block:clamp(2.5rem,7vw,5.5rem)}
+h1,h2{font-family:"DM Serif Text",Georgia,serif;font-weight:400;margin:0;line-height:1;letter-spacing:-.045em}
+h1{font-size:clamp(3.65rem,8vw,7.2rem);max-width:10ch}
+h2{font-size:clamp(2.6rem,5vw,4rem)}
+p{max-width:40ch}
+.hero p{font-size:clamp(1.1rem,2.3vw,1.35rem);margin-block:1.1rem 1.5rem}
+.logo{display:block;width:100%;max-width:390px;height:auto;margin-inline:auto;border-radius:50%;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.button{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:.7rem 1.25rem;background:var(--yellow);color:var(--ink);text-decoration:none;font:inherit;font-weight:750;cursor:pointer}
+.button:hover{background:var(--ink);color:var(--yellow)}
+.button.ghost{background:var(--cream)}
+.inquiry{display:grid;grid-template-columns:1fr 1.45fr;gap:clamp(1.5rem,5vw,4rem);padding-block:clamp(2.5rem,6vw,5rem)}
+form{display:grid;gap:1rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:grid;gap:.32rem;font-weight:650}
+small{font-weight:400}
+input,textarea{font:inherit;color:inherit;border:1px solid var(--ink);background:white;border-radius:.45rem;padding:.65rem .75rem;width:100%}
+textarea{resize:vertical;min-height:7rem}
+.actions{display:flex;align-items:start;flex-wrap:wrap;gap:.75rem}
+.note{font-size:.875rem;margin:.15rem 0 0;max-width:32ch}
+iframe{border:0;width:100%;height:880px;background:white;border-radius:.45rem}
+footer{border-top:1px solid var(--ink);font-size:.9rem}
+[hidden]{display:none!important}
+@media(max-width:680px){.hero .shell,.inquiry{grid-template-columns:1fr}.logo{max-width:min(72vw,280px);grid-row:1}.hero .shell{gap:2.2rem}.pair{grid-template-columns:1fr}}
+.button.ghost:hover{background:var(--ink);color:var(--yellow)}
+.shop{padding-block:clamp(2.5rem,6vw,5rem);border-bottom:1px solid var(--ink)}
+.shop-intro{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.shop-intro p{margin:.8rem 0 0}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
+.product{display:grid;grid-template-columns:140px 1fr;align-items:start;gap:1.25rem}
+.product img{display:block;width:100%;height:auto;border-radius:.45rem}
+.product h3{font:400 1.65rem/1.15 "DM Serif Text",Georgia,serif;margin:0 0 .65rem}
+.product p{margin:0 0 1rem}
+@media(max-width:850px){.products{grid-template-columns:1fr}}
+@media(max-width:400px){.product{grid-template-columns:100px 1fr;gap:1rem}.product .button{padding:.6rem 1rem}}
+.header-links{display:flex;align-items:center;justify-content:flex-end;gap:.75rem;flex-wrap:wrap}
+.social-icon{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border:1px solid var(--ink);border-radius:50%;text-decoration:none}
+.social-icon:hover{background:var(--ink);color:var(--pink)}
+.social-icon svg{width:1.25rem;height:1.25rem;display:block}
+header nav{align-items:center}
+@media(max-width:440px){.header-links{gap:.4rem}.header-email{flex-basis:100%;text-align:right}}
+.batch-signup{padding-block:clamp(2.5rem,6vw,4rem);border-bottom:1px solid var(--ink)}
+#batch-signup [data-form]{--text-colour:var(--ink)!important;--font-family:system-ui,sans-serif!important;color:var(--ink);max-width:52rem;margin-inline:auto}
+#batch-signup [data-form] .emailoctopus-form{--label-size:1rem;--base-font-size:1rem;--field-colour:#fff;--label-colour:var(--ink);--button-colour:var(--yellow);--button-text-colour:var(--ink);--field-border-colour:var(--ink);--eo-form-font-color:var(--ink);--eo-form-placeholder:var(--wine);--primary-brand-colour:var(--wine);display:block;gap:0}
+#batch-signup [data-form] h1{font:400 clamp(2.2rem,5vw,3.5rem)/1.08 "DM Serif Text",Georgia,serif!important;letter-spacing:-.03em;max-width:none;margin:0;color:var(--ink)}
+#batch-signup [data-form] .text-block{padding:0!important;line-height:1.6!important}
+#batch-signup [data-form] [eo-block="title"]{margin-bottom:1rem!important}
+#batch-signup [data-form] .form-container{max-width:none}
+#batch-signup [data-form] .main-form{gap:.5rem}
+#batch-signup [data-form] .main-form .emailoctopus-form-row{min-width:min(100%,12rem);margin:0}
+#batch-signup [data-form] input:not([type="submit"]){border:1px solid var(--ink);border-radius:.45rem;padding:.75rem;font:inherit;color:var(--ink)}
+#batch-signup [data-form] input[type="submit"]{background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:.75rem 1.25rem;font:750 1rem/1.5 system-ui,sans-serif;cursor:pointer;margin:0;min-height:3rem}
+#batch-signup [data-form] input[type="submit"]:hover{background:var(--ink);color:var(--yellow)}
+#batch-signup [data-form] input:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+#batch-signup [data-form] input::placeholder{color:var(--wine);opacity:1}
+#batch-signup [data-form] .emailoctopus-error-message,#batch-signup [data-form] .emailoctopus-success-message{color:var(--wine)!important}
+@media(max-width:600px){#batch-signup [data-form] .main-form{display:grid;grid-template-columns:1fr}#batch-signup [data-form] [eo-form-fields-container]{gap:.5rem}#batch-signup [data-form] .emailoctopus-form-row{width:100%;flex-basis:100%}}
+</style>
+</head>
+<body>
+<header><nav class="shell" aria-label="Mazel Top"><strong>Mazel Top</strong><div class="header-links"><a class="header-email" href="mailto:hello@mazeltop.party">hello@mazeltop.party</a><a class="social-icon" href="https://www.facebook.com/profile.php?id=61596878634017" target="_blank" rel="noopener" aria-label="Mazel Top on Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073c0 6.026 4.388 11.02 10.125 11.927v-8.437H7.078v-3.49h3.047v-2.66c0-3.026 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.931-1.956 1.887v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.093 24 18.099 24 12.073z"/></svg></a><a class="social-icon" href="https://www.instagram.com/mazel_topkc/" target="_blank" rel="noopener" aria-label="Mazel Top on Instagram" title="Instagram @mazel_topkc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></div></nav></header>
+<main>
+<section class="hero"><div class="shell">
+  <div><h1>Disco in any shape.</h1><p>Custom mirror-tiled pieces, from spinning dreidels to whatever shape you’re dreaming up.</p><div class="actions"><a class="button" href="#request">Request a custom piece</a><a class="button ghost" href="https://www.etsy.com/shop/MazelTopDesign" target="_blank" rel="noopener">Shop on Etsy</a></div></div>
+  <img class="logo" src="mazel-top.png" width="1254" height="1254" alt="Mazel Top">
+</div></section>
+<section class="batch-signup" id="batch-signup" aria-label="Get notified about the 2027 batch">
+  <div class="shell">
+    <script async src="https://eocampaign1.com/form/0ef36ba6-ec57-11f1-bb6d-91ead9f61523.js" data-form="0ef36ba6-ec57-11f1-bb6d-91ead9f61523"></script>
+    <noscript><p>Please enable JavaScript to sign up for the 2027 batch notification.</p></noscript>
+  </div>
+</section>
+<section class="shop shell" id="shop" aria-labelledby="shop-title">
+  <div class="shop-intro"><div><h2 id="shop-title">Shop the dreidels.</h2><p>Handmade mirrored Hanukkah decorations, available on Etsy.</p></div><a href="https://www.etsy.com/shop/MazelTopDesign" target="_blank" rel="noopener">Browse our Etsy shop</a></div>
+  <div class="products">
+    <article class="product">
+      <img src="small-disco-dreidel.jpg" width="300" height="300" loading="lazy" alt="Silver mirror-tiled dreidel with a blue Hebrew letter nun">
+      <div><h3>Small Disco Dreidel</h3><p>A handmade mirrored dreidel for your tabletop or to hang as a disco ball.</p><a class="button" href="https://www.etsy.com/listing/4620506595/small-disco-dreidel-handmade-mirrored" target="_blank" rel="noopener" aria-label="Shop Small Disco Dreidel on Etsy">Shop small dreidel</a></div>
+    </article>
+    <article class="product">
+      <img src="disco-dreidel.jpg" width="300" height="300" loading="lazy" alt="Hanging silver mirror-tiled dreidel with blue Hebrew letters">
+      <div><h3>Disco Dreidel</h3><p>A handmade mirrored dreidel with motorized rotation and a rechargeable design.</p><a class="button" href="https://www.etsy.com/listing/4619481528/disco-dreidel-handmade-mirrored-hanukkah" target="_blank" rel="noopener" aria-label="Shop motorized Disco Dreidel on Etsy">Shop rotating dreidel</a></div>
+    </article>
+  </div>
+  <p class="note" style="margin-top:1.5rem;max-width:none">See Etsy for current prices, availability and shipping details.</p>
+</section>
+<section class="inquiry shell" id="request" aria-labelledby="request-title">
+  <div><h2 id="request-title">What shape are you imagining?</h2><p>Tell us a little about your idea. We’ll get back to you by email.</p></div>
+  <div>
+    <div id="google-form" hidden><iframe title="Request a custom disco shape" loading="lazy"></iframe><p class="note"><a id="form-link" target="_blank" rel="noopener">Open the form in a new tab</a></p></div>
+    <form id="email-form">
+      <div class="pair"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
+      <label>Tell us about your shape<textarea name="shape" required></textarea></label>
+      <div class="pair"><label>Approximate size <small>Optional</small><input name="size" placeholder="e.g. 12 inches tall"></label><label>Date you need it by <small>Optional</small><input name="needed" type="date"></label></div>
+      <label>Link to a reference image <small>Optional</small><input name="reference" type="url" placeholder="https://"></label>
+      <div class="actions"><button class="button" type="submit">Send request</button><p class="note" id="form-status" role="status" aria-live="polite">We reply to the email address you give us.</p></div>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <noscript><p>Email your idea to <a href="mailto:hello@mazeltop.party">hello@mazeltop.party</a>.</p></noscript>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="shell"><strong>Mazel Top</strong><a href="https://www.etsy.com/shop/MazelTopDesign" target="_blank" rel="noopener">Etsy store</a><a href="mailto:hello@mazeltop.party">hello@mazeltop.party</a><a href="https://www.facebook.com/profile.php?id=61596878634017" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/mazel_topkc/" target="_blank" rel="noopener">Instagram @mazel_topkc</a></footer>
+<script>
+  // Paste the Google Forms responder URL ending in /viewform here.
+  const googleFormUrl = "";
+  const emailForm = document.querySelector("#email-form");
+
+  if (googleFormUrl) {
+    const responderUrl = new URL(googleFormUrl);
+    document.querySelector("#form-link").href = responderUrl.href;
+    responderUrl.searchParams.set("embedded", "true");
+    document.querySelector("iframe").src = responderUrl.href;
+    document.querySelector("#google-form").hidden = false;
+    emailForm.hidden = true;
+  }
+
+  const formbeeUrl = "https://forms.pixelwood.co/formbee/mazeltop";
+  const formStatus = document.querySelector("#form-status");
+  const formButton = emailForm.querySelector('button[type="submit"]');
+
+  emailForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    formButton.disabled = true;
+    formStatus.textContent = "Sending…";
+    try {
+      const response = await fetch(formbeeUrl, { method: "POST", body: new FormData(emailForm) });
+      const result = await response.json().catch(() => ({}));
+      if (response.ok && result.ok) {
+        emailForm.reset();
+        formStatus.textContent = "Thanks — your request is on its way. We reply by email.";
+      } else {
+        formStatus.textContent = "That did not send. Please email hello@mazeltop.party.";
+      }
+    } catch (error) {
+      formStatus.textContent = "That did not send. Please email hello@mazeltop.party.";
+    } finally {
+      formButton.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
