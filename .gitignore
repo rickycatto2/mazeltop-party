@@ -3,4 +3,6 @@ SETUP.md
 DEPLOY.md
 docker-compose.yml
 cloudflared.yml
+docker-compose.yml.disabled-*
+cloudflared.yml.disabled-*
 live-check*.png
