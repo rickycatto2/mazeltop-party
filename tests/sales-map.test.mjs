@@ -1,0 +1,68 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const publicDir = path.join(root, 'public');
+const data = JSON.parse(fs.readFileSync(path.join(publicDir, 'sales-map.json'), 'utf8'));
+const html = fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8');
+
+test('public sales-map data reconciles totals and uses aggregate-only fields', () => {
+  assert.equal(data.version, 1);
+  assert.ok(Array.isArray(data.groups) && data.groups.length > 0);
+  assert.equal(data.groups.length, data.summary.destinationCount);
+  assert.equal(
+    data.groups.reduce((sum, group) => sum + group.etsyCount, 0),
+    data.summary.etsyShipped
+  );
+  assert.equal(
+    data.groups.reduce((sum, group) => sum + group.offlineCount, 0),
+    data.summary.offlineSales
+  );
+  assert.equal(
+    data.groups.reduce((sum, group) => sum + group.totalCount, 0),
+    data.summary.mappedSales
+  );
+  assert.equal(data.summary.totalSales, data.summary.mappedSales + data.summary.unmappedSales);
+  for (const group of data.groups) {
+    assert.equal(group.totalCount, group.etsyCount + group.offlineCount);
+    assert.deepEqual(Object.keys(group).sort(), [
+      'approximate',
+      'etsyCount',
+      'id',
+      'label',
+      'lat',
+      'lon',
+      'offlineCount',
+      'precision',
+      'shortLabel',
+      'totalCount'
+    ]);
+  }
+  assert.equal('firstSale' in data.groups[0], false);
+  assert.equal('note' in data.groups[0], false);
+});
+
+test('public page embeds the map with local assets and accessible controls', () => {
+  assert.match(html, /<section class="landed" id="sales-map"/);
+  assert.match(html, /Where the disco has landed\./);
+  assert.match(html, /<script src="sales-map\.js" defer><\/script>/);
+  assert.match(html, /data-sales-map-action="in"/);
+  assert.match(html, /data-sales-map-action="fit"/);
+  assert.match(html, /data-sales-map-action="world"/);
+  assert.match(html, /id="sales-map-tooltip"/);
+  assert.match(html, /<noscript><p class="landed-noscript">/);
+  assert.match(html, /data-sales-map-list/);
+});
+
+test('public sales-map payload includes the geometry needed to draw locally', () => {
+  assert.ok(data.world.sphere.length > 100);
+  assert.ok(data.world.graticule.length > 100);
+  assert.ok(data.world.countries.length > 100000);
+  assert.ok(Number.isFinite(data.world.projection.scale));
+  assert.ok(Number.isFinite(data.world.projection.translateX));
+  assert.ok(Number.isFinite(data.world.projection.translateY));
+  assert.deepEqual(data.world.viewBox, [0, 0, 1000, 580]);
+});

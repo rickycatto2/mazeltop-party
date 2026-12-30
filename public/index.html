@@ -72,6 +72,56 @@ header nav{align-items:center}
 #batch-signup [data-form] input::placeholder{color:var(--wine);opacity:1}
 #batch-signup [data-form] .emailoctopus-error-message,#batch-signup [data-form] .emailoctopus-success-message{color:var(--wine)!important}
 @media(max-width:600px){#batch-signup [data-form] .main-form{display:grid;grid-template-columns:1fr}#batch-signup [data-form] [eo-form-fields-container]{gap:.5rem}#batch-signup [data-form] .emailoctopus-form-row{width:100%;flex-basis:100%}}
+/* Where the disco has landed — public sales map */
+.landed{background:var(--pink);border-top:1px solid var(--ink);padding-block:clamp(3rem,7vw,6rem);overflow:hidden}
+.landed-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.5rem,5vw,4rem);align-items:end;margin-bottom:clamp(1.5rem,3vw,2.25rem)}
+.landed h2{max-width:12ch;color:var(--ink)}
+.landed-lede{font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.45;margin:0;max-width:42ch;font-weight:500}
+.landed-tally{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.65rem;margin:0;max-width:none}
+.landed-stat{display:inline-flex;align-items:baseline;gap:.35rem;padding:.42rem .85rem;border:2px solid var(--ink);border-radius:.65rem;background:var(--yellow);color:var(--ink);font-size:.95rem;font-weight:750;line-height:1.2;box-shadow:4px 4px 0 var(--ink);white-space:nowrap}
+.landed-stat:nth-child(2){background:var(--cream)}
+.landed-stat strong{font:400 1.6em/1 "DM Serif Text",Georgia,serif}
+.landed-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.65rem 1.25rem;margin-bottom:.9rem}
+.landed-legend{display:flex;flex-wrap:wrap;gap:.45rem 1.3rem;list-style:none;margin:0;padding:0;font-size:.9rem;font-weight:650;color:var(--ink)}
+.landed-legend li{display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap}
+.landed-key-circle{display:inline-block;width:.85rem;height:.85rem;border-radius:50%;background:var(--yellow);border:2px solid var(--ink)}
+.landed-key-diamond{display:inline-block;width:.66rem;height:.66rem;background:var(--cream);border:2px solid var(--ink);transform:rotate(45deg);margin-inline:.1rem}
+.landed-key-note{font-weight:500}
+.landed-controls{display:flex;flex-wrap:wrap;gap:.4rem}
+.landed-controls button{font:inherit;font-size:.78rem;font-weight:750;line-height:1.2;padding:.32rem .7rem;border:2px solid var(--ink);border-radius:99px;background:var(--cream);color:var(--ink);cursor:pointer}
+.landed-controls button:hover{background:var(--ink);color:var(--yellow)}
+.landed-controls button:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+.landed-map{margin:0}
+.landed-map-frame{position:relative;overflow:hidden;border:2px solid var(--ink);border-radius:1rem;background:var(--ink);box-shadow:8px 8px 0 var(--ink);cursor:grab;user-select:none;-webkit-user-select:none}
+.landed-map-frame.is-dragging{cursor:grabbing}
+#sales-map-svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.sales-map-ocean{fill:var(--ink)}
+.sales-map-sphere{fill:var(--wine);stroke:var(--pink);stroke-width:1.25;vector-effect:non-scaling-stroke}
+.sales-map-graticule{fill:none;stroke:rgba(255,250,240,.2);stroke-width:.7;vector-effect:non-scaling-stroke}
+.sales-map-land{fill:var(--pink);stroke:var(--ink);stroke-width:.85;paint-order:stroke fill;vector-effect:non-scaling-stroke}
+.sales-map-circle{fill:var(--yellow);stroke:var(--ink);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.sales-map-diamond{fill:var(--cream);stroke:var(--ink);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.sales-map-cluster{cursor:pointer;outline:none}
+.sales-map-cluster:hover .sales-map-circle,.sales-map-cluster:focus .sales-map-circle,.sales-map-cluster:hover .sales-map-diamond,.sales-map-cluster:focus .sales-map-diamond{stroke:var(--wine);stroke-width:2.6}
+.landed-map-status{position:absolute;inset:0;z-index:2;display:grid;place-items:center;margin:0;padding:2rem;background:rgba(45,24,48,.84);color:var(--cream);font-weight:650;text-align:center}
+.landed-map-status.is-error{color:var(--yellow)}
+.sales-map-tip{position:absolute;z-index:3;min-width:11rem;max-width:min(20rem,calc(100% - 1.5rem));padding:.65rem .8rem;border:2px solid var(--ink);border-radius:.6rem;background:var(--cream);color:var(--ink);box-shadow:4px 4px 0 var(--ink);font-size:.86rem;line-height:1.35;pointer-events:none}
+.sales-map-tip strong{display:block;margin-bottom:.2rem;font:400 1.15rem/1.15 "DM Serif Text",Georgia,serif}
+.sales-map-tip span{display:block;font-weight:650}
+.sales-map-tip small{display:block;margin-top:.2rem;font-size:.8em;font-weight:500}
+.sales-map-tip small:empty{display:none}
+.landed-map-caption{max-width:none;margin:1rem 0 0;font-size:.8rem;line-height:1.5;color:var(--ink)}
+.landed-map-caption a{font-weight:650}
+.landed-list{margin-top:1.35rem;border-top:2px solid var(--ink);padding-top:.8rem;font-size:.9rem}
+.landed-list summary{width:max-content;max-width:100%;cursor:pointer;font-weight:750}
+.landed-list summary:hover{text-decoration:underline;text-underline-offset:.2em}
+.landed-list ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.45rem 1.5rem;list-style:none;margin:1rem 0 0;padding:0}
+.landed-list li{display:flex;justify-content:space-between;gap:1rem;padding-bottom:.3rem;border-bottom:1px solid rgba(45,24,48,.28)}
+.landed-list .place-name{font-weight:600}
+.landed-list .place-count{white-space:nowrap;font-variant-numeric:tabular-nums}
+.landed-noscript{margin:1rem 0 0;font-weight:600}
+@media(max-width:780px){.landed-head{grid-template-columns:1fr;align-items:start}.landed-tally{justify-content:flex-start}.landed h2{max-width:15ch}}
+@media(max-width:560px){.landed{padding-block:2.75rem}.landed-stat{padding:.35rem .65rem;font-size:.85rem}.landed-map-frame{box-shadow:5px 5px 0 var(--ink)}.landed-controls button{padding:.3rem .58rem}}
 </style>
 </head>
 <body>
@@ -116,6 +166,51 @@ header nav{align-items:center}
     </form>
   </div>
 </section>
+<section class="landed" id="sales-map" aria-labelledby="sales-map-title">
+  <div class="shell">
+    <div class="landed-head">
+      <div>
+        <h2 id="sales-map-title">Where the disco has landed.</h2>
+        <p class="landed-lede">A growing map of the places our pieces have shipped and sold — from Etsy orders to markets and pop-ups.</p>
+      </div>
+      <p class="landed-tally" aria-label="Sales map totals">
+        <span class="landed-stat"><strong data-sales-map-total>19</strong> sales</span>
+        <span class="landed-stat"><strong data-sales-map-places>13</strong> places</span>
+      </p>
+    </div>
+    <div class="landed-toolbar">
+      <ul class="landed-legend" aria-label="Map legend">
+        <li><span class="landed-key-circle" aria-hidden="true"></span>Etsy order</li>
+        <li><span class="landed-key-diamond" aria-hidden="true"></span>In-person sale</li>
+        <li class="landed-key-note">Marker size = total sales</li>
+      </ul>
+      <div class="landed-controls" role="group" aria-label="Map view controls">
+        <button type="button" data-sales-map-action="in">Zoom in</button>
+        <button type="button" data-sales-map-action="out">Zoom out</button>
+        <button type="button" data-sales-map-action="fit">Fit sales</button>
+        <button type="button" data-sales-map-action="world">World</button>
+      </div>
+    </div>
+    <figure class="landed-map">
+      <div class="landed-map-frame" id="sales-map-wrap">
+        <svg id="sales-map-svg" viewBox="0 0 1000 580" role="group" aria-label="Map of where Mazel Top sales have gone" focusable="false"></svg>
+        <p class="landed-map-status" id="sales-map-status" role="status" aria-live="polite" hidden>Charting the places…</p>
+        <div class="sales-map-tip" id="sales-map-tooltip" role="status" hidden>
+          <strong data-sales-map-tip="label"></strong>
+          <span data-sales-map-tip="detail"></span>
+          <small data-sales-map-tip="note"></small>
+        </div>
+      </div>
+      <figcaption class="landed-map-caption">Hover or tap a marker to see what landed there. Positions are approximate city-level centroids. Base map: Natural Earth. Place lookup: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</figcaption>
+    </figure>
+    <details class="landed-list" id="sales-map-list" hidden>
+      <summary>See every place</summary>
+      <ul data-sales-map-list></ul>
+    </details>
+    <noscript><p class="landed-noscript">The sales map needs JavaScript to draw. The current totals are shown above.</p></noscript>
+  </div>
+</section>
+<script src="sales-map.js" defer></script>
 </main>
 <footer class="shell"><strong>Mazel Top</strong><a href="https://www.etsy.com/shop/MazelTopDesign" target="_blank" rel="noopener">Etsy store</a><a href="mailto:hello@mazeltop.party">hello@mazeltop.party</a><a href="https://www.facebook.com/profile.php?id=61596878634017" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/mazel_topkc/" target="_blank" rel="noopener">Instagram @mazel_topkc</a></footer>
 <script>
