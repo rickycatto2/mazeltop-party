@@ -150,8 +150,14 @@
     applyView();
   }
 
-  function markerRadius(count) {
-    return round(Math.min(28, 3.6 + Math.sqrt(Math.max(1, count)) * 2.9));
+  const DREIDEL_SHAPE =
+    'M -2.5 -13.5 Q -2.5 -15 0 -15 Q 2.5 -15 2.5 -13.5 L 2.5 -6.5 H 8.5 Q 9.5 -6.5 9.5 -5.4 L 9.5 2.4 Q 9.5 5.2 7.4 7.3 Q 3.8 11 0 14.4 Q -3.8 11 -7.4 7.3 Q -9.5 5.2 -9.5 2.4 L -9.5 -5.4 Q -9.5 -6.5 -8.5 -6.5 H -2.5 Z';
+  const DREIDEL_TILES =
+    'M -8.1 -5.2 H -4.9 V -1.5 H -8.1 Z M 4.9 -5.2 H 8.1 V -1.5 H 4.9 Z M -6.9 .4 H -3.8 V 3.3 H -5.4 Z M 3.8 .4 H 6.9 L 5.4 3.3 H 3.8 Z';
+  const DREIDEL_LETTER = 'M -3.8 -2.6 H 3.7 V 4.9 Q 3.7 7.6 1 7.6 H -2.4';
+
+  function dreidelScale(count) {
+    return round(Math.min(1.18, 0.3 + Math.sqrt(Math.max(1, count)) * 0.135));
   }
 
   function drawMap(data) {
@@ -164,6 +170,18 @@
     const title = svgEl('title');
     title.textContent = 'Mazel Top sales destinations';
     svg.appendChild(title);
+    const defs = svgEl('defs');
+    const bothFill = svgEl('linearGradient', { id: 'dreidel-both-fill', x1: 0, y1: 0, x2: 0, y2: 1 });
+    for (const [offset, color] of [
+      [0, '#ffe93a'],
+      [0.46, '#ffe93a'],
+      [0.54, '#fffaf0'],
+      [1, '#fffaf0']
+    ]) {
+      bothFill.appendChild(svgEl('stop', { offset, 'stop-color': color }));
+    }
+    defs.appendChild(bothFill);
+    svg.appendChild(defs);
     svg.appendChild(svgEl('rect', { class: 'sales-map-ocean', x: 0, y: 0, width: 1000, height: 580 }));
     svg.appendChild(svgEl('path', { class: 'sales-map-sphere', d: data.world.sphere }));
     svg.appendChild(svgEl('path', { class: 'sales-map-graticule', d: data.world.graticule }));
@@ -172,7 +190,7 @@
     const markerLayer = svgEl('g', { class: 'sales-map-clusters' });
     svg.appendChild(markerLayer);
 
-    // Paint larger groups first, leaving the smaller dots easy to see and hover.
+    // Paint larger groups first, leaving the smaller dreidels easy to see and hover.
     const paintOrder = [...groups].sort(
       (left, right) =>
         right.totalCount - left.totalCount || String(left.label).localeCompare(String(right.label))
@@ -185,8 +203,9 @@
       const total = Number(group.totalCount) || 0;
       const etsy = Number(group.etsyCount) || 0;
       const offline = Number(group.offlineCount) || 0;
-      const radius = markerRadius(total);
-      const marker = svgEl('g', { class: 'sales-map-cluster' });
+      const scale = dreidelScale(total);
+      const kind = etsy > 0 && offline > 0 ? 'mixed' : etsy > 0 ? 'etsy' : 'offline';
+      const marker = svgEl('g', { class: 'sales-map-cluster', transform: `translate(${x} ${y})` });
       marker.setAttribute('tabindex', '0');
       marker.setAttribute('role', 'img');
       const aria = `${group.label}: ${plural(total, 'sale')}, ${describeGroup(group)}${group.approximate ? '; approximate location' : ''}.`;
@@ -197,18 +216,11 @@
       nativeTitle.textContent = aria;
       marker.appendChild(nativeTitle);
 
-      if (etsy > 0) {
-        marker.appendChild(svgEl('circle', { class: 'sales-map-circle', cx: x, cy: y, r: radius }));
-      }
-      if (offline > 0) {
-        const half = etsy > 0 ? Math.max(3.2, radius * 0.62) : radius;
-        marker.appendChild(
-          svgEl('path', {
-            class: 'sales-map-diamond',
-            d: `M ${x} ${round(y - half)} L ${round(x + half)} ${y} L ${x} ${round(y + half)} L ${round(x - half)} ${y} Z`
-          })
-        );
-      }
+      const icon = svgEl('g', { class: `sales-map-dreidel ${kind}`, transform: `scale(${scale})` });
+      icon.appendChild(svgEl('path', { class: 'dreidel-shape', d: DREIDEL_SHAPE }));
+      icon.appendChild(svgEl('path', { class: 'dreidel-tiles', d: DREIDEL_TILES }));
+      icon.appendChild(svgEl('path', { class: 'dreidel-letter', d: DREIDEL_LETTER }));
+      marker.appendChild(icon);
 
       marker.addEventListener('pointerenter', (event) => {
         if (event.pointerType === 'mouse' || event.pointerType === 'pen') {
@@ -223,6 +235,7 @@
       marker.addEventListener('pointerleave', (event) => {
         if (event.pointerType === 'mouse' || event.pointerType === 'pen') hideTooltip();
       });
+      marker.addEventListener('mousedown', (event) => event.preventDefault());
       marker.addEventListener('click', (event) => {
         event.stopPropagation();
         showTooltip(marker, event.clientX, event.clientY);

@@ -8,6 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(root, 'public');
 const data = JSON.parse(fs.readFileSync(path.join(publicDir, 'sales-map.json'), 'utf8'));
 const html = fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8');
+const mapScript = fs.readFileSync(path.join(publicDir, 'sales-map.js'), 'utf8');
 
 test('public sales-map data reconciles totals and uses aggregate-only fields', () => {
   assert.equal(data.version, 1);
@@ -55,6 +56,29 @@ test('public page embeds the map with local assets and accessible controls', () 
   assert.match(html, /id="sales-map-tooltip"/);
   assert.match(html, /<noscript><p class="landed-noscript">/);
   assert.match(html, /data-sales-map-list/);
+});
+
+test('homepage hero uses the compressed local loop and the new two-ways layout', () => {
+  assert.match(html, /id="hero-video" src="hero-dreidel-spin\.mp4" autoplay muted loop playsinline/);
+  assert.match(html, /poster="hero-dreidel-poster\.jpg"/);
+  assert.match(html, /Two ways to disco\./);
+  assert.match(html, /The Hanging Dreidel/);
+  assert.match(html, /The Tabletop Dreidel/);
+  assert.match(html, /id="menu-toggle"[^>]*aria-controls="site-menu"/);
+  assert.match(html, /id="site-menu"[^>]*hidden/);
+  for (const asset of ['hero-dreidel-spin.mp4', 'hero-dreidel-poster.jpg', 'mazel-top-logo.webp']) {
+    const stat = fs.statSync(path.join(publicDir, asset));
+    assert.ok(stat.size > 1000, `${asset} should be a real asset`);
+  }
+  assert.ok(fs.statSync(path.join(publicDir, 'hero-dreidel-spin.mp4')).size < 3_000_000);
+});
+
+test('map renderer draws channel-coded dreidel markers instead of old shapes', () => {
+  assert.match(mapScript, /DREIDEL_SHAPE/);
+  assert.match(mapScript, /sales-map-dreidel/);
+  assert.match(mapScript, /dreidel-both-fill/);
+  assert.equal(mapScript.includes('sales-map-circle'), false);
+  assert.equal(mapScript.includes('sales-map-diamond'), false);
 });
 
 test('public sales-map payload includes the geometry needed to draw locally', () => {
