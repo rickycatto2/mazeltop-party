@@ -23,7 +23,19 @@ The hero is a muted, looping square video (`public/hero-dreidel-spin.mp4`) with
 from HLG HDR to standard web color, scaled to 600×600, stripped of audio, and encoded as H.264
 (CRF 26) — about 2 MB instead of the original 14.8 MB. Autoplay is paused off-screen and for
 visitors with reduced-motion enabled. `mazel-top.png` remains the original logo master;
-`mazel-top-logo.webp` is the lightweight header/favicon version.
+`mazel-top-logo.webp` is the transparent 256px header copy. `favicon.ico`, `favicon-32.png`, and
+`favicon-192.png` are transparent browser icons made from the same logo master with the white
+backdrop removed.
+
+## Link previews
+
+`public/social-preview.jpg` is the 1200×920 artwork used for link unfurls, including iMessage. It
+is cropped from the approved blue-and-pink “Mazel Top” preview mockup, with only the artwork area
+kept and its screenshot-rounded corners repaired. The head in `public/index.html` supplies the
+matching title (“Mazel Top | Custom Disco Sculptures”), description, canonical URL, and absolute
+Open Graph/Twitter image metadata. iMessage caches previews per URL; an already-delivered message
+doesn’t update retroactively, and a fresh test may need a new query string or a little time before
+the new artwork is fetched.
 
 ## Sales map
 

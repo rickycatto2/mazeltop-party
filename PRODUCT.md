@@ -24,7 +24,7 @@ inquiries and Etsy purchases remain equally available paths and must not be obsc
 
 ## Positioning
 
-Custom mirror-tiled disco pieces, made by hand — from spinning dreidels to a shape the customer
+Custom mirror-tiled disco sculptures, made by hand — from spinning dreidels to a shape the customer
 imagines. Custom work and the direct maker relationship are the distinction; ready-made pieces are
 sold through Etsy.
 
@@ -70,7 +70,7 @@ sold through Etsy.
 
 - `public/index.html` — live copy, Etsy links, inquiry form, batch signup, and sales-map mounting.
 - `public/mazel-top.png` (logo master), `public/mazel-top-logo.webp`, the two product photos, and
-  the hero clip/poster — real brand and product imagery.
+  the hero clip/poster, plus the approved `public/social-preview.jpg` link-preview artwork.
 - `public/sales-map.json`, `public/sales-map.js` — aggregate public sales-map data and renderer.
 - Real Etsy shop and product links in the page; no testimonials, press mentions, or externally
   verified review counts are currently supplied.

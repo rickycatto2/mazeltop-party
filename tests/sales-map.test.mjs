@@ -90,3 +90,22 @@ test('public sales-map payload includes the geometry needed to draw locally', ()
   assert.ok(Number.isFinite(data.world.projection.translateY));
   assert.deepEqual(data.world.viewBox, [0, 0, 1000, 580]);
 });
+
+test('link previews use the approved artwork and transparent browser icons', () => {
+  assert.match(html, /<title>Mazel Top \| Custom Disco Sculptures<\/title>/);
+  assert.match(html, /<meta property="og:title" content="Mazel Top \| Custom Disco Sculptures">/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/mazeltop\.party\/social-preview\.jpg">/);
+  assert.match(html, /<meta property="og:image:width" content="1200">/);
+  assert.match(html, /<meta property="og:image:height" content="920">/);
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+  assert.match(html, /<link rel="icon" href="favicon\.ico" sizes="any">/);
+  assert.match(html, /<link rel="icon" href="favicon-32\.png" type="image\/png" sizes="32x32">/);
+  for (const asset of ['social-preview.jpg', 'favicon.ico', 'favicon-32.png', 'favicon-192.png']) {
+    assert.ok(fs.statSync(path.join(publicDir, asset)).size > 1000, `${asset} should exist`);
+  }
+  const faviconPng = fs.readFileSync(path.join(publicDir, 'favicon-32.png'));
+  assert.equal(faviconPng.readUInt32BE(0), 0x89504e47, '32px favicon should be a PNG');
+  assert.equal(faviconPng.readUInt8(25), 6, '32px favicon should be truecolor with alpha');
+  const preview = fs.readFileSync(path.join(publicDir, 'social-preview.jpg'));
+  assert.equal(preview.readUInt16BE(0), 0xffd8, 'social preview should be a JPEG');
+});
